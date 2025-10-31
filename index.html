@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sravani Polishetwar | Web Developer & Digital Designer</title>
+    
+    <!-- External Links: Icons and Fonts -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Scripts for 3D Background (Vanta.js FOG) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.fog.min.js"></script>
+
+    <!-- All CSS is now inside this <style> tag -->
+    <style>
+        /* --- CSS Variables for Theming --- */
+        :root {
+            --bg-primary: rgba(18, 18, 18, 0.85);
+            --bg-secondary: rgba(26, 26, 26, 0.9);
+            --bg-card: rgba(42, 42, 42, 0.8);
+            
+            --text-primary: #e0e0e0;
+            --text-secondary: #ffffff;
+            --accent-color: #00bcd4;
+            --btn-primary-bg: #00bcd4;
+            --btn-primary-text: #121212;
+            --btn-secondary-border: #00bcd4;
+            --btn-secondary-hover-bg: #00bcd4;
+            --btn-secondary-hover-text: #121212;
+            --card-shadow: none;
+            
+            /* NEW: Define navbar height */
+            --navbar-height: 70px;
+        }
+
+        /* --- End of Theming Variables --- */
+
+        /* General Body & Typography */
+        html {
+            /* NEW: Smooth scrolling for anchor links */
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #121212; 
+            color: var(--text-primary);
+            line-height: 1.6;
+            /* NEW: Push body down to account for fixed navbar */
+            padding-top: var(--navbar-height);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 20px;
+        }
+
+        /* --- NEW: Navigation Bar Styles --- */
+        #navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--navbar-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            background-color: rgba(26, 26, 26, 0.85); /* Semi-transparent */
+            backdrop-filter: blur(10px); /* Frosted glass effect */
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-sizing: border-box; /* Include padding in width/height */
+        }
+
+        .nav-logo a {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .hamburger {
+            display: none; /* Hidden on desktop */
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px;
+            background-color: var(--text-primary);
+            transition: all 0.3s ease-in-out;
+        }
+        /* --- End Navigation Bar Styles --- */
+
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--bg-secondary); 
+            text-align: center;
+            /* UPDATED: Reduced top padding since body has padding now */
+            padding: 60px 20px 100px 20px; 
+            position: relative; 
+            transition: background-color 0.3s ease;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .hero .tagline {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        .btn-primary {
+            background-color: var(--btn-primary-bg);
+            color: var(--btn-primary-text);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--text-secondary);
+            color: var(--bg-secondary);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-secondary);
+            border: 2px solid var(--btn-secondary-border);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--btn-secondary-hover-bg);
+            color: var(--btn-secondary-hover-text);
+        }
+
+        /* About, Projects, Contact Sections */
+        section {
+            padding: 60px 20px;
+            text-align: center;
+            /* NEW: Prevents fixed nav from overlapping section titles on scroll */
+            scroll-margin-top: var(--navbar-height);
+        }
+
+        /* --- Scroll Animation Classes --- */
+        .hidden-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, transform;
+        }
+        
+        .visible-section {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section h3 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        section h3::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+        }
+
+        /* Section Backgrounds */
+        .about, #design-projects, .contact {
+            background-color: var(--bg-primary);
+        }
+        #web-projects, .certificates {
+            background-color: var(--bg-secondary);
+        }
+
+        /* About Section */
+        .about .container p {
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+        }
+
+        /* --- Skills Section Title Highlight --- */
+        .skills h4 {
+            display: inline-block; /* Allows the underline to fit the text */
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .skills h4::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin-top: 4px;
+        }
+        /* --- End Highlight --- */
+
+
+        /* --- STYLES FOR ICON GRIDS (Skills) --- */
+        .icon-grid {
+            list-style-type: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .icon-item {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .icon-item i {
+            font-size: 4rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .icon-item .fa-award {
+            color: var(--accent-color);
+        }
+
+        .icon-item:hover i {
+            transform: scale(1.1);
+        }
+
+        .tooltip {
+            visibility: hidden;
+            opacity: 0;
+            background-color: var(--accent-color);
+            color: var(--btn-primary-text);
+            text-align: center;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            position: absolute;
+            z-index: 1;
+            bottom: 110%;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: opacity 0.3s ease;
+        }
+
+        .icon-item:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* --- NEW: Certificate Scroller Styles --- */
+        .scroller-wrap {
+            overflow: hidden;
+            /* Creates a fade effect on the left and right edges */
+            -webkit-mask-image: linear-gradient(to right, transparent, white 10%, white 90%, transparent);
+            mask-image: linear-gradient(to right, transparent, white 10%, white 90%, transparent);
+        }
+
+        .scroller-inner {
+            display: flex;
+            width: max-content; /* Allows the content to go off-screen */
+            gap: 30px;
+            /* Animate from right to left, over 40 seconds, infinitely */
+            animation: scroll-rtl 40s linear infinite;
+        }
+
+        @keyframes scroll-rtl {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                /* We move it 50% because we duplicated the content */
+                transform: translateX(-50%);
+            }
+        }
+
+        .scroller-wrap:hover .scroller-inner {
+            /* Pauses the animation on hover */
+            animation-play-state: paused;
+        }
+
+        .certificate-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            background-color: var(--bg-card); 
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            
+            /* NEW: Set a fixed width and prevent shrinking */
+            width: 350px;
+            flex-shrink: 0;
+        }
+        /* --- End of Scroller Styles --- */
+
+
+        .certificate-item img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 10; 
+            object-fit: cover;
+            background-color: #333;
+            transition: transform 0.3s ease;
+        }
+
+        .certificate-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
+            color: #ffffff;
+            padding: 25px 15px 15px 15px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            visibility: hidden;
+        }
+
+        .certificate-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .certificate-item:hover .certificate-caption {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+        }
+
+        /* Projects Section */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--card-shadow);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-card h4 {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            margin-top: 0;
+        }
+        
+        .project-card p {
+            flex-grow: 1;
+        }
+
+        .btn-project {
+            text-decoration: none;
+            color: var(--accent-color);
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .btn-project:hover {
+            text-decoration: underline;
+        }
+        
+        /* Contact Section */
+        
+        .social-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--bg-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Design & Mobile Menu --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero h2 {
+                font-size: 1.2rem;
+            }
+            .icon-item i {
+                font-size: 3rem;
+            }
+            .hero {
+                padding-top: 40px;
+            }
+            .certificate-item {
+                /* Make certificate cards a bit smaller on mobile */
+                width: 280px; 
+            }
+
+            /* --- Mobile Menu Styles --- */
+            .nav-links {
+                position: fixed;
+                top: var(--navbar-height);
+                right: 0;
+                height: calc(100vh - var(--navbar-height));
+                width: 60%;
+                min-width: 200px;
+                background-color: var(--bg-secondary);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 2rem;
+                gap: 2.5rem;
+                transform: translateX(100%);
+                transition: transform 0.3s ease-in-out;
+            }
+
+            .nav-links.active {
+                transform: translateX(0);
+            }
+
+            .hamburger {
+                display: block; /* Show hamburger on mobile */
+            }
+
+            /* Hamburger 'X' Animation */
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+        }
+    </style>
+</head>
+<body id="vanta-target">
+
+    <!-- NEW: NAVIGATION BAR -->
+    <nav id="navbar">
+        <div class="nav-logo">
+            <a href="#">Sravani P.</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#web-projects">Web Projects</a></li>
+            <li><a href="#design-projects">Designs</a></li>
+            <li><a href="#certificates-section">Certifications</a></li> <!-- Updated link -->
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- UPDATED: Added id="home" to hero section -->
+    <header class="hero" id="home">
+        <div class="container">
+            <h1>Polishetwar Sravani</h1>
+            <h2>Web Developer & Digital Designer</h2>
+            <p class="tagline">I build intuitive web experiences and compelling digital designs.</p>
+            <div class="hero-buttons">
+                <a href="#web-projects" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="about" class="about hidden-section">
+            <div class="container">
+                <h3>About Me</h3>
+                <p>
+                    A recent graduate with a passion for development and design. I bring ideas to life with a versatile skill set that spans from front-end web development to graphic design and content creation. I am eager to apply my skills in HTML, CSS, JavaScript, and modern database technologies to create impactful digital solutions.
+                </p>
+                <div class="skills">
+                    <h4 class="highlight">Skills</h4>
+                    <ul class="icon-grid">
+                        <li class="icon-item">
+                            <i class="devicon-html5-plain colored"></i>
+                            <span class="tooltip">HTML5</span>
+                        </li>
+                        <li class="icon-item">
+                            <i class="devicon-css3-plain colored"></i>
+                            <span class="tooltip">CSS3</span>
+                        </li>
+                        <li class="icon-item">
+                            <i class="devicon-javascript-plain colored"></i>
+                            <span class="tooltip">JavaScript</span>
+                        </li>
+                        <li class="icon-item">
+                            <i class="devicon-bootstrap-plain colored"></i>
+                            <span class="tooltip">Bootstrap</span>
+                        </li>
+                        <li class="icon-item">
+                            <i class="devicon-mongodb-plain colored"></i>
+                            <span class="tooltip">MongoDB</span>
+                        </li>
+                        <li class="icon-item">
+                            <i class="devicon-mysql-plain colored"></i>
+                            <span class="tooltip">SQL</span>
+                        </li>
+                         <li class="icon-item">
+                            <i class="devicon-python-plain colored"></i>
+                            <span class="tooltip">Python</span>
+                        </li>
+                        <li class="icon-item">
+                            <i class="devicon-java-plain colored"></i>
+                            <span class="tooltip">Java</span>
+                        </li>
+                        <li class="icon-item">
+                            <i class="devicon-git-plain colored"></i>
+                            <span class="tooltip">Git</span>
+                        </li>
+                        <li class="icon-item">
+                            <i class="devicon-canva-plain colored"></i>
+                            <span class="tooltip">Canva</span>
+                        </li>
+                        <li class="icon-item">
+                            <i class="devicon-figma-plain colored"></i>
+                            <span class="tooltip">Figma</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="web-projects" class="projects hidden-section">
+            <div class="container">
+                <h3>Web Development Projects</h3>
+                <div class="project-grid">
+                    <!-- Project 1 -->
+                    <div class="project-card">
+                        <h4>GitHub Profiles App</h4>
+                        <p>An application to retrieve and display user information from existing GitHub profiles using the GitHub API.</p>
+                        <a href="https://github.com/PolishetwarSravani/Github-Profiles" target="_blank" class="btn-project">View Project</a>
+                    </div>
+                    <!-- Project 2 -->
+                    <div class="project-card">
+                        <h4>Recipe App</h4>
+                        <p>This project demonstrates advanced JavaScript concepts such as Promises and asynchronous functions to create a dynamic recipe finder.</p>
+                        <a href="https://github.com/PolishetwarSravani/Recipe-Book" target="_blank" class="btn-project">View Project</a>
+                    </div>
+                    <!-- Project 3 -->
+                    <div class="project-card">
+                        <h4>Movies App</h4>
+                        <p>This application showcases the efficient use of third-party APIs by fetching movie data and displaying it in a user-friendly interface.</p>
+                        <a href="https://github.com/PolishetwarSravani/Movies_App" target="_blank" class="btn-project">View Project</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="design-projects" class="projects hidden-section">
+            <div class="container">
+                <h3>Graphic & Logo Designs</h3>
+                <div class="project-grid">
+                    <!-- Design Project 1: T-Shirts -->
+                    <div class="project-card">
+                        <h4>T-Shirt Designs</h4>
+                        <p>A collection of creative and modern T-shirt designs created using Canva, showcasing typography and illustration skills.</p>
+                        <a href="https://www.canva.com/design/DAGdxrjhw4U/E2KnK8d3p6Y6oVXIqVHbTg/view" target="_blank" class="btn-project">View Designs</a>
+                    </div>
+                    <!-- Design Project 2: Logos (with Dummy Link) -->
+                    <div class="project-card">
+                        <h4>Logo Designs</h4>
+                        <p>A showcase of custom logos designed for various brands and concepts, focusing on brand identity and visual impact.</p>
+                        <a href="#" target="_blank" class="btn-project">View Designs (Coming Soon)</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- UPDATED: Added new ID for nav link -->
+        <section id="certificates-section" class="certificates hidden-section">
+            <div class="container">
+                <h3>My Certifications</h3>
+                <!-- New wrapper for the scroller -->
+                <div class="scroller-wrap">
+                    <div class="scroller-inner">
+                        <!-- Original 6 Certificates -->
+                        <div class="certificate-item">
+                            <img src="https://placehold.co/600x400/555/eee?text=Salesforce+Cert" alt="Salesforce Developer Certificate">
+                            <div class="certificate-caption">Salesforce developer - Salesforce</div>
+                        </div>
+                        <div class="certificate-item">
+                            <img src="https://placehold.co/600x400/555/eee?text=IBM+Data+Science" alt="IBM Data Science Certificate">
+                            <div class="certificate-caption">Data science - IBM Skillsbuild</div>
+                        </div>
+                        <div class="certificate-item">
+                            <img src="https://placehold.co/600x400/555/eee?text=Cisco+Python" alt="Cisco PCAP Python Certificate">
+                            <div class="certificate-caption">PCAP: Programming Essentials in Python - Cisco</div>
+                        </div>
+                        <div class="certificate-item">
+                            <img src="https://placehold.co/600x400/555/eee?text=Hackerrank+Java" alt="Hackerrank Java Certificate">
+                            <div class="certificate-caption">Java - Hackerrank</div>
+                        </div>
+                        <div class="certificate-item">
+                            <img src="https://placehold.co/600x400/555/eee?text=Hackerrank+SQL" alt="Hackerrank SQL Certificate">
+                            <div class="certificate-caption">SQL - Hackerrank</div>
+                        </div>
+                        <div class="certificate-item">
+                            <img src="https://placehold.co/600x400/555/eee?text=Hackerrank+R" alt="Hackerrank R Language Certificate">
+                            <div class="certificate-caption">R language (intermediate) - Hackerrank</div>
+                        </div>
+
+                        <!-- Duplicated 6 Certificates (for infinite loop) -->
+                        <div class="certificate-item" aria-hidden="true">
+                            <img src="https://placehold.co/600x400/555/eee?text=Salesforce+Cert" alt="Salesforce Developer Certificate">
+                            <div class="certificate-caption">Salesforce developer - Salesforce</div>
+                        </div>
+                        <div class="certificate-item" aria-hidden="true">
+                            <img src="https://placehold.co/600x400/555/eee?text=IBM+Data+Science" alt="IBM Data Science Certificate">
+                            <div class="certificate-caption">Data science - IBM Skillsbuild</div>
+                        </div>
+                        <div class="certificate-item" aria-hidden="true">
+                            <img src="https://placehold.co/600x400/555/eee?text=Cisco+Python" alt="Cisco PCAP Python Certificate">
+                            <div class="certificate-caption">PCAP: Programming Essentials in Python - Cisco</div>
+                        </div>
+                        <div class="certificate-item" aria-hidden="true">
+                            <img src="https://placehold.co/600x400/555/eee?text=Hackerrank+Java" alt="Hackerrank Java Certificate">
+                            <div class="certificate-caption">Java - Hackerrank</div>
+                        </div>
+                        <div class="certificate-item" aria-hidden="true">
+                            <img src="https://placehold.co/600x400/555/eee?text=Hackerrank+SQL" alt="Hackerrank SQL Certificate">
+                            <div class="certificate-caption">SQL - Hackerrank</div>
+                        </div>
+                        <div class="certificate-item" aria-hidden="true">
+                            <img src="https://placehold.co/600x400/555/eee?text=Hackerrank+R" alt="Hackerrank R Language Certificate">
+                            <div class="certificate-caption">R language (intermediate) - Hackerrank</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END OF CERTIFICATES SECTION -->
+
+        <section id="contact" class="contact hidden-section">
+            <div class="container">
+                <h3>Get In Touch</h3>
+                <p>I'm currently open to new opportunities. Feel free to reach out!</p>
+                <a href="mailto:polishetwarsravani@gmail.com" class="btn btn-primary" style="margin-bottom: 30px; margin-top: 10px;">Write Me an Email</a>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/sravani-polishetwar-9a5726207" target="_blank">LinkedIn</a>
+                    <a href="https://github.com/PolishetwarSravani" target="_blank">GitHub</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Polishetwar Sravani. All rights reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT FOR VANTA.JS (UPDATED) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Start Vanta.js FOG on load
+            VANTA.FOG({
+                el: "#vanta-target", // Target is now the <body>
+                mouseControls: true,
+                touchControls: true,
+                gyroControls: false,
+                minHeight: 200.00,
+                minWidth: 200.00,
+                highlightColor: 0x007bff, // Blue highlight
+                midtoneColor: 0x003f7f,   // Darker blue midtone
+                lowlightColor: 0x0,      // Black lowlight
+                baseColor: 0x0,          // Black base
+                blurFactor: 0.60,
+                speed: 1.50,
+                zoom: 0.80
+            });
+        });
+    </script>
+
+    <!-- JAVASCRIPT FOR SCROLL ANIMATIONS (Unchanged) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.hidden-section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible-section');
+                        // observer.unobserve(entry.target); 
+                    }
+                });
+            }, {
+                threshold: 0.1 
+            });
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+
+    <!-- NEW: JAVASCRIPT FOR MOBILE NAV TOGGLE -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            const allLinks = document.querySelectorAll('.nav-links li a');
+
+            // Toggle menu on hamburger click
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            // Close menu when a link is clicked
+            allLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
+
